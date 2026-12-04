@@ -1,0 +1,26 @@
+{
+  "name": "payforgpt-extension-videos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "1080p @ 30fps Remotion promo video studio for PayForGPT Chrome & Edge extensions",
+  "scripts": {
+    "audio": ".venv/bin/python scripts/generate_audio.py",
+    "render:pow": "npx remotion render src/index.ts PowMonitorPromo out/pow-monitor-promo-1080p.mp4 --codec=h264 --crf=20 --pixel-format=yuv420p --audio-codec=aac --concurrency=4",
+    "render:clean": "npx remotion render src/index.ts CleanCopyPromo out/clean-copy-promo-1080p.mp4 --codec=h264 --crf=20 --pixel-format=yuv420p --audio-codec=aac --concurrency=4",
+    "render:sub": "npx remotion render src/index.ts SubReimbursePromo out/sub-reimburse-promo-1080p.mp4 --codec=h264 --crf=20 --pixel-format=yuv420p --audio-codec=aac --concurrency=4",
+    "render:all": "npm run render:pow && npm run render:clean && npm run render:sub"
+  },
+  "dependencies": {
+    "@remotion/captions": "^4.0.484",
+    "@remotion/cli": "4.0.484",
+    "@remotion/media": "^4.0.484",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.484"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.8",
+    "@types/react-dom": "19.1.6",
+    "typescript": "5.8.3"
+  }
+}
